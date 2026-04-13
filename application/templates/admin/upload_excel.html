@@ -1,0 +1,9 @@
+{% extends 'admin/base_site.html' %} {% block content %}
+<h1>Upload Excel File for {{ application.company }}</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="excel_file" accept=".xlsx,.xls" required><br><br>
+    <button type="submit" class="button default">Upload</button>
+</form>
+<br>
+<a href="{% url 'admin:application_application_changelist' %}">Back to Applications</a> {% endblock %}

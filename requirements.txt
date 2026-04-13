@@ -1,0 +1,10 @@
+Django==4.2.23
+djangorestframework
+djangorestframework-simplejwt
+drf-yasg
+pandas
+openpyxl
+django-autocomplete-light
+xhtml2pdf
+celery
+redis

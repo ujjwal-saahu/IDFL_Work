@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Application Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            font-size: 13px;
+            color: #333;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+        
+        th,
+        td {
+            border: 1px solid #bbb;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+        }
+        
+        .label {
+            font-weight: bold;
+        }
+        
+        .info-block {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Application Report</h1>
+
+    <div class="info-block">
+        <p><span class="label">Company:</span> {{ application.company }}</p>
+        <p><span class="label">Status:</span> {{ application.status }}</p>
+        <p><span class="label">Submitted At:</span> {{ application.submitted_at }}</p>
+    </div>
+
+    <div class="section-title">Products</div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Product</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ap in application.applicationproduct_set.all %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ ap.product }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No products added.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="section-title">Suppliers</div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Supplier</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asp in application.applicationsupplier_set.all %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ asp.supplier }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No suppliers added.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+
+</html>
